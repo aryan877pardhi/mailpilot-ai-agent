@@ -1,0 +1,35 @@
+
+groq
+python-dotenv
+
+# API and dashboard
+fastapi
+uvicorn[standard]
+streamlit
+httpx
+
+# AI agents and LangChain
+langgraph
+langchain
+langchain-groq
+langchain-community
+langchain-huggingface
+langchain-text-splitters
+
+# RAG and embeddings
+faiss-cpu
+sentence-transformers
+
+# Gmail integration
+google-api-python-client
+google-auth
+google-auth-httplib2
+google-auth-oauthlib
+
+# Database and validation
+pydantic
+sqlalchemy
+psycopg[binary]
+
+# Reliability
+tenacity
