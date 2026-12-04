@@ -1,0 +1,63 @@
+﻿[
+  {
+    "id": "E001",
+    "subject": "Refund for damaged laptop",
+    "body": "I received my laptop damaged. Please help me get a refund. Order ID ORD12345.",
+    "expected_route": "refund_agent"
+  },
+  {
+    "id": "E002",
+    "subject": "Where is my order?",
+    "body": "My order ORD12346 has not arrived. Please tell me its current status.",
+    "expected_route": "order_tracking_agent"
+  },
+  {
+    "id": "E003",
+    "subject": "Complaint about poor service",
+    "body": "I am unhappy with the support I received. Nobody has resolved my issue despite several requests.",
+    "expected_route": "complaint_agent"
+  },
+  {
+    "id": "E004",
+    "subject": "Laptop is not starting",
+    "body": "My laptop does not turn on even after charging. Please help me troubleshoot it.",
+    "expected_route": "technical_support_agent"
+  },
+  {
+    "id": "E005",
+    "subject": "Question about return policy",
+    "body": "Could you explain your company's return and replacement policy?",
+    "expected_route": "knowledge_agent"
+  },
+  {
+    "id": "E006",
+    "subject": "Cancel my order",
+    "body": "I want to cancel my recent order before it is shipped.",
+    "expected_route": "human_review"
+  },
+  {
+    "id": "E007",
+    "subject": "Refund not received",
+    "body": "My refund has not arrived. Please investigate my refund request.",
+    "expected_route": "refund_agent"
+  },
+  {
+    "id": "E008",
+    "subject": "Product arrived broken",
+    "body": "The product arrived broken and I want to report this issue.",
+    "expected_route": "complaint_agent"
+  },
+  {
+    "id": "E009",
+    "subject": "Special festive discount",
+    "body": "Enjoy our festive sale with discounts on selected products.",
+    "expected_route": "human_review"
+  },
+  {
+    "id": "E010",
+    "subject": "Unable to connect to Wi-Fi",
+    "body": "My device cannot connect to Wi-Fi. I have restarted it but the problem continues.",
+    "expected_route": "technical_support_agent"
+  }
+]
+

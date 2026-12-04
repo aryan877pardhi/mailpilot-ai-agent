@@ -1,0 +1,11 @@
+id,subject,expected_route,actual_route,correct,processing_time_seconds
+E001,Refund for damaged laptop,refund_agent,refund_agent,True,1.285
+E002,Where is my order?,order_tracking_agent,order_tracking_agent,True,0.78
+E003,Complaint about poor service,complaint_agent,complaint_agent,True,1.133
+E004,Laptop is not starting,technical_support_agent,technical_support_agent,True,0.802
+E005,Question about return policy,knowledge_agent,knowledge_agent,True,1.508
+E006,Cancel my order,human_review,human_review,True,0.977
+E007,Refund not received,refund_agent,refund_agent,True,1.291
+E008,Product arrived broken,complaint_agent,complaint_agent,True,1.425
+E009,Special festive discount,human_review,human_review,True,1.238
+E010,Unable to connect to Wi-Fi,technical_support_agent,technical_support_agent,True,1.27
