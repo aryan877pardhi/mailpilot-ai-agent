@@ -12,9 +12,6 @@ from app.database.email_repository import (
     save_analysis,
     save_agent_log,
     save_approval,
-    claim_send,
-    mark_send_success,
-    mark_send_failure,
     get_agent_logs,
 )
 # --------------------------------------------------
@@ -32,7 +29,8 @@ load_dotenv()
 
 DEMO_MODE = os.getenv("DEMO_MODE", "false").lower() == "true"
 
-from app.services.gmail_service import fetch_emails, send_reply
+from app.services.gmail_service import fetch_emails
+from app.services.email_workflow import approve_and_send
 from app.services.demo_data import fetch_demo_emails
 from app.agents.multi_agent_graph import run_multi_agent_system
 
@@ -741,54 +739,25 @@ if st.session_state.reply:
                         )
 
                     else:
-                        # Reserve the email before attempting a real Gmail send
-                        claim_send(
+                        result = approve_and_send(
                             email_id=email_id,
-                            original_gmail_message_id=original_email["id"],
-                            gmail_thread_id=original_email["thread_id"],
-                            recipient=original_email["sender"],
-                            subject=original_email["subject"],
+                            original_email=original_email,
+                            edited_reply=edited_reply,
                         )
 
-                        try:
-                            result = send_reply(
-                                original_email=original_email,
-                                reply_body=edited_reply,
-                            )
-
-                        except Exception as send_error:
-                            try:
-                                mark_send_failure(
-                                    original_gmail_message_id=original_email["id"],
-                                    error_message=str(send_error),
-                                    uncertain=True,
-                                )
-                            except Exception as db_error:
-                                st.error(
-                                    f"Could not record send result. "
-                                    f"Check Gmail Sent and PostgreSQL manually: {db_error}"
-                                )
-
-                            st.session_state.status = (
-                                "Send result uncertain â€” manual check required"
-                            )
-
-                            st.error(
-                                "Delivery could not be confirmed. "
-                                "Check Gmail Sent before attempting another send."
-                            )
-
-                        else:
-                            mark_send_success(
-                                original_gmail_message_id=original_email["id"],
-                                gmail_sent_message_id=result["message_id"],
-                            )
-
+                        if result["status"] == "sent":
                             st.session_state.status = "Sent"
 
                             st.success(
                                 f"Reply successfully sent to {result['recipient']}!"
                             )
+
+                        else:
+                            st.session_state.status = (
+                                "Send result uncertain - manual check required"
+                            )
+
+                            st.error(result["message"])
 
                 except Exception as e:
                     st.error(f"Approval or sending process failed: {e}")
